@@ -1,0 +1,116 @@
+[gd_scene load_steps=11 format=3 uid="uid://dqm7axlw42jb8"]
+
+[ext_resource type="Script" uid="uid://b3sdv578a12bx" path="res://scripts/wizard_guy.gd" id="1_x7e0m"]
+[ext_resource type="Texture2D" uid="uid://cijgjo7ttm3p5" path="res://assets/first.png" id="2_bv7he"]
+[ext_resource type="Texture2D" uid="uid://brac6nqhigcjv" path="res://assets/lookaway.png" id="3_jfffr"]
+[ext_resource type="Texture2D" uid="uid://bpim3xuxhmwvp" path="res://assets/second.png" id="4_xws4h"]
+[ext_resource type="Texture2D" uid="uid://b6x3pvbk72k2f" path="res://assets/third.png" id="5_kbrm4"]
+[ext_resource type="Texture2D" uid="uid://58n7rxoruuyf" path="res://assets/fourth.png" id="6_62nwi"]
+[ext_resource type="Texture2D" uid="uid://t4xn2dvnbrks" path="res://assets/Fifth .png" id="7_rd77s"]
+[ext_resource type="Texture2D" uid="uid://boukjx6munhk6" path="res://assets/Turned-around.png" id="8_x8nv1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tob3s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bv7he")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_jfffr")
+}],
+"loop": true,
+"name": &"look_away",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bv7he")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xws4h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kbrm4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_62nwi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rd77s")
+}],
+"loop": true,
+"name": &"spell_cast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_x8nv1")
+}],
+"loop": true,
+"name": &"turn_around_block",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bv7he"]
+size = Vector2(215, 426)
+
+[node name="wizard_guy" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_x7e0m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-4, -2)
+sprite_frames = SubResource("SpriteFrames_tob3s")
+animation = &"turn_around_block"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(19, 124)
+shape = SubResource("RectangleShape2D_bv7he")
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBufferTimer" type="Timer" parent="."]
+wait_time = 0.12
+
+[node name="Left_HeadNudge" type="RayCast2D" parent="."]
+position = Vector2(-7, -7)
+target_position = Vector2(0, -2)
+
+[node name="Left_HeadNudge2" type="RayCast2D" parent="."]
+position = Vector2(-5, -7)
+target_position = Vector2(0, -2)
+
+[node name="Right_HeadNudge" type="RayCast2D" parent="."]
+position = Vector2(7, -7)
+target_position = Vector2(0, -2)
+
+[node name="Right_HeadNudge2" type="RayCast2D" parent="."]
+position = Vector2(5, -7)
+target_position = Vector2(0, -2)
+
+[node name="Right_LedgeHop" type="RayCast2D" parent="."]
+position = Vector2(7, 6)
+target_position = Vector2(2, 0)
+hit_from_inside = true
+
+[node name="Right_LedgeHop2" type="RayCast2D" parent="."]
+position = Vector2(7, 2)
+target_position = Vector2(2, 0)
+hit_from_inside = true
+
+[node name="Left_LedgeHop" type="RayCast2D" parent="."]
+position = Vector2(-7, 6)
+target_position = Vector2(-2, 0)
+hit_from_inside = true
+
+[node name="Left_LedgeHop2" type="RayCast2D" parent="."]
+position = Vector2(-7, 2)
+target_position = Vector2(-2, 0)
+hit_from_inside = true
