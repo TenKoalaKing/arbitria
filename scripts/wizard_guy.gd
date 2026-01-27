@@ -5,12 +5,14 @@ extends CharacterBody2D
 
 var coyote_time_activated: bool = false
 
-const jump_height: float = -1100.0
+const jump_height: float = -1300.0
 var gravity: float = 12.0
-const max_gravity: float = 14.5
-const max_speed: float = 330
-const acceleration: float = 5 #originally 8
+const max_gravity: float = 40
+const max_speed: float = 990
+const acceleration: float = 13 #originally 8
 const friction: float = 10
+func _ready() -> void:
+	pass
 func _physics_process(delta: float) -> void:
 	var x_input: float = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	var velocity_weight: float = delta * (acceleration if x_input else friction)
@@ -23,7 +25,7 @@ func _physics_process(delta: float) -> void:
 			CoyoteTimer.start()
 			coyote_time_activated = true
 		gravity = lerp(gravity, max_gravity, 12.0 * delta)
-	if Input.is_action_just_released("ui_up") or is_on_ceiling(): #ceiling not needed
+	if Input.is_action_just_pressed("jump") or is_on_ceiling(): #ceiling not needed
 		if JumpBufferTimer.is_stopped():
 			JumpBufferTimer.start()
 	if !JumpBufferTimer.is_stopped() and (!CoyoteTimer.is_stopped() or is_on_floor()):
