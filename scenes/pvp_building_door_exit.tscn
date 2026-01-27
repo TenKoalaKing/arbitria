@@ -1,7 +1,45 @@
-[gd_scene load_steps=4 format=3 uid="uid://d1gxw44yiqcqj"]
+[gd_scene load_steps=9 format=3 uid="uid://d1gxw44yiqcqj"]
 
 [ext_resource type="Script" uid="uid://bttyq7cj342yb" path="res://scripts/story_building_door.gd" id="1_q1ay6"]
 [ext_resource type="FontFile" uid="uid://bkrf6fmtnwhe1" path="res://fonts/PixelOperator8-Bold.ttf" id="2_a53s3"]
+[ext_resource type="Texture2D" uid="uid://utv6r385trxu" path="res://assets/House-tileset-Sheet.png" id="2_v1ism"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xae7"]
+atlas = ExtResource("2_v1ism")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2y54"]
+atlas = ExtResource("2_v1ism")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huwac"]
+atlas = ExtResource("2_v1ism")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ey8pw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xae7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2y54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huwac")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xae7")
+}],
+"loop": true,
+"name": &"single",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1ism"]
 size = Vector2(187, 216)
@@ -10,6 +48,13 @@ size = Vector2(187, 216)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_q1ay6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(91, 107.5)
+scale = Vector2(6.6875, 7.71875)
+sprite_frames = SubResource("SpriteFrames_ey8pw")
+animation = &"single"
+frame_progress = 0.8487499
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(91, 110)

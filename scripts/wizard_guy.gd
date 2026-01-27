@@ -10,6 +10,10 @@ extends CharacterBody2D
 @onready var pvp_story = get_node(pvp_story_path)
 @export var pvp_story_path_exit: NodePath
 @onready var pvp_story_exit = get_node(pvp_story_path_exit)
+@export var left_world_path: NodePath
+@onready var left_world = get_node(left_world_path)
+@export var right_world_path: NodePath
+@onready var right_world = get_node(right_world_path)
 var coyote_time_activated: bool = false
 var door_story_entered := 0
 var door_story_exit_entered := 0
@@ -46,6 +50,8 @@ func _physics_process(delta: float) -> void:
 		if door_story_entered == 1:
 			in_story = true
 			main_area = 0
+			position.x = 2949.0
+			position.y = -11394.0
 		if door_story_exit_entered == 1:
 			in_story = false
 			main_area = 1
@@ -59,6 +65,12 @@ func _physics_process(delta: float) -> void:
 			main_area = 1
 			position.x = 19121
 			position.y = 747
+	if main_area == 1:
+		left_world.disabled = true
+		right_world.disabled = true
+	else:
+		left_world.disabled = true
+		right_world.disabled = true
 	if Input.is_action_just_pressed("jump") or is_on_ceiling(): #ceiling not needed
 		if JumpBufferTimer.is_stopped():
 			JumpBufferTimer.start()
