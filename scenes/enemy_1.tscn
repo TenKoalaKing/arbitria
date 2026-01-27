@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://b1dr6o4b7fwh8"]
+[gd_scene load_steps=27 format=3 uid="uid://b1dr6o4b7fwh8"]
 
 [ext_resource type="Script" uid="uid://c2vvuyl8l4y5q" path="res://scripts/enemy_1.gd" id="1_ovk8a"]
 [ext_resource type="Texture2D" uid="uid://b5udi3s727j1x" path="res://assets/bluespiritattack.png" id="2_gqj32"]
@@ -159,6 +159,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dq62l"]
 size = Vector2(28, 28)
 
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dq62l"]
+
 [node name="enemy_1" type="CharacterBody2D"]
 script = ExtResource("1_ovk8a")
 
@@ -172,8 +174,12 @@ shape = SubResource("RectangleShape2D_dq62l")
 
 [node name="AttackParticles" type="GPUParticles2D" parent="."]
 emitting = false
+texture = SubResource("NoiseTexture2D_dq62l")
 one_shot = true
+speed_scale = 14.52
+explosiveness = 0.16
 
 [node name="HealthBar" type="ProgressBar" parent="."]
-offset_right = 4.0
-offset_bottom = 27.0
+offset_left = -4.0
+offset_top = -63.0
+offset_bottom = -36.0

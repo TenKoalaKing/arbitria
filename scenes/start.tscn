@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://217lsj850sgk"]
 
 [ext_resource type="Script" uid="uid://cckxaq0te1mr0" path="res://scripts/start.gd" id="1_u80x2"]
-[ext_resource type="Texture2D" uid="uid://hr3407eji73t" path="res://icon.svg" id="2_bodal"]
+[ext_resource type="Texture2D" uid="uid://b2p5r82nb3v2g" path="res://assets/start.png" id="2_u80x2"]
 
 [node name="start" type="Control"]
 layout_mode = 3
@@ -14,7 +14,6 @@ script = ExtResource("1_u80x2")
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
-text = "ffffffffffffffff"
-icon = ExtResource("2_bodal")
+icon = ExtResource("2_u80x2")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
