@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dec7xjpplfhf3"]
+
+[ext_resource type="Script" uid="uid://bttyq7cj342yb" path="res://scripts/story_building_door.gd" id="1_2m44k"]
+[ext_resource type="FontFile" uid="uid://bkrf6fmtnwhe1" path="res://fonts/PixelOperator8-Bold.ttf" id="2_niots"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wy38"]
+size = Vector2(187, 216)
+
+[node name="story_building_door_exit" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_2m44k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(91, 110)
+shape = SubResource("RectangleShape2D_3wy38")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -58.0
+offset_top = -125.0
+offset_right = 241.0
+offset_bottom = -93.0
+theme_override_fonts/font = ExtResource("2_niots")
+theme_override_font_sizes/font_size = 31
+text = "\"e\" to open"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

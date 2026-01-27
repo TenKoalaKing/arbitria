@@ -2,15 +2,28 @@ extends CharacterBody2D
 
 @onready var CoyoteTimer: Timer = $CoyoteTimer
 @onready var JumpBufferTimer: Timer = $JumpBufferTimer
-
+@export var door_story_path: NodePath
+@onready var door_story = get_node(door_story_path)
+@export var door_story_path_exit: NodePath
+@onready var door_story_exit = get_node(door_story_path_exit)
+@export var pvp_story_path: NodePath
+@onready var pvp_story = get_node(pvp_story_path)
+@export var pvp_story_path_exit: NodePath
+@onready var pvp_story_exit = get_node(pvp_story_path_exit)
 var coyote_time_activated: bool = false
-
+var door_story_entered := 0
+var door_story_exit_entered := 0
+var pvp_story_entered := 0
+var pvp_story_exit_entered := 0
 const jump_height: float = -1300.0
 var gravity: float = 12.0
 const max_gravity: float = 40
 const max_speed: float = 990
 const acceleration: float = 13 #originally 8
 const friction: float = 10
+var in_story := false
+var in_pvp := false
+var main_area := 0
 func _ready() -> void:
 	pass
 func _physics_process(delta: float) -> void:
@@ -25,6 +38,27 @@ func _physics_process(delta: float) -> void:
 			CoyoteTimer.start()
 			coyote_time_activated = true
 		gravity = lerp(gravity, max_gravity, 12.0 * delta)
+	if Input.is_action_just_pressed("interact"):
+		door_story_entered = door_story.in_area
+		door_story_exit_entered = door_story_exit.in_area
+		pvp_story_entered = pvp_story.in_area
+		pvp_story_exit_entered = pvp_story_exit.in_area
+		if door_story_entered == 1:
+			in_story = true
+			main_area = 0
+		if door_story_exit_entered == 1:
+			in_story = false
+			main_area = 1
+			position.x = 4756
+			position.y = 1574
+		if pvp_story_entered == 1:
+			in_pvp = true
+			main_area = 0
+		if pvp_story_exit_entered == 1:
+			in_pvp = false
+			main_area = 1
+			position.x = 19121
+			position.y = 747
 	if Input.is_action_just_pressed("jump") or is_on_ceiling(): #ceiling not needed
 		if JumpBufferTimer.is_stopped():
 			JumpBufferTimer.start()
@@ -47,3 +81,16 @@ func _physics_process(delta: float) -> void:
 			velocity.y += jump_height/3.25
 	velocity.y += gravity
 	move_and_slide()
+
+
+
+
+
+func wait_time(seconds: float) -> void:
+	var timer := Timer.new()
+	timer.wait_time = seconds
+	timer.one_shot = true
+	add_child(timer)
+	timer.start()
+	await timer.timeout	
+	timer.queue_free()	

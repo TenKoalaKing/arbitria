@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://217lsj850sgk"]
+
+[ext_resource type="Script" uid="uid://cckxaq0te1mr0" path="res://scripts/start.gd" id="1_u80x2"]
+[ext_resource type="Texture2D" uid="uid://hr3407eji73t" path="res://icon.svg" id="2_bodal"]
+
+[node name="start" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_u80x2")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "ffffffffffffffff"
+icon = ExtResource("2_bodal")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
