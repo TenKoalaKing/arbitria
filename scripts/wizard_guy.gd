@@ -28,9 +28,22 @@ const friction: float = 10
 var in_story := false
 var in_pvp := false
 var main_area := 0
+var health: int = 100
+var speed: float = 200.0
+var damage_cooldown: float = 0.0
+var is_attacking: bool = false
+var is_hurt: bool = false
+@onready var anim_sprite = $AnimatedSprite2D
+@onready var particles = $AttackParticles
+
 func _ready() -> void:
-	pass
+	anim_sprite.animation_finished.connect(_on_animation_finished)
 func _physics_process(delta: float) -> void:
+	for body in $HitboxArea.get_overlapping_bodies():
+		if body.name == "Enemy":
+			if body.is_active_hitbox:
+				pass
+				#take_damage(body.current_attack_damage)
 	var x_input: float = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	var velocity_weight: float = delta * (acceleration if x_input else friction)
 	velocity.x = lerp(velocity.x, x_input * max_speed, velocity_weight)
@@ -92,12 +105,73 @@ func _physics_process(delta: float) -> void:
 		if $Right_LedgeHop.is_colliding() and !$Right_LedgeHop2.is_colliding() and velocity.x > 0:
 			velocity.y += jump_height/3.25
 	velocity.y += gravity
+	if damage_cooldown > 0:
+		damage_cooldown -= delta
+
+	if is_hurt:
+		return
+
+	if Input.is_action_just_pressed("attack") and not is_attacking:
+		start_attack()
+	
+	if not is_attacking:
+		handle_movement()
+	
+	check_interactions()
 	move_and_slide()
 
 
 
+func handle_movement():
+	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	
+	if direction:
+		velocity = direction * speed
+		anim_sprite.play("run")
+		if direction.x != 0:
+			anim_sprite.flip_h = direction.x < 0
+			if direction.x < 0:
+				particles.position.x = -abs(particles.position.x)
+			else:
+				particles.position.x = abs(particles.position.x)
+	else:
+		velocity = Vector2.ZERO
+		anim_sprite.play("idle")
 
+func start_attack():
+	is_attacking = true
+	velocity = Vector2.ZERO
+	anim_sprite.play("attack")
+	particles.restart()
+	particles.emitting = true
 
+func check_interactions():
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		
+		if "is_active_hitbox" in collider:
+			if collider.is_active_hitbox and damage_cooldown <= 0:
+				take_damage(collider.current_attack_damage)
+				var push_dir = (global_position - collider.global_position).normalized()
+				velocity = push_dir * 300
+
+func take_damage(amount: int):
+	health -= amount
+	damage_cooldown = 1.0
+	
+	if health <= 0:
+		get_tree().reload_current_scene()
+	else:
+		is_hurt = true
+		is_attacking = false
+		anim_sprite.play("hit")
+
+func _on_animation_finished():
+	if anim_sprite.animation == "attack":
+		is_attacking = false
+	elif anim_sprite.animation == "hit":
+		is_hurt = false
 func wait_time(seconds: float) -> void:
 	var timer := Timer.new()
 	timer.wait_time = seconds

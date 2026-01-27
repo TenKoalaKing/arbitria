@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://0anpv33m4830"]
+[gd_scene load_steps=26 format=3 uid="uid://0anpv33m4830"]
 
 [ext_resource type="Texture2D" uid="uid://utv6r385trxu" path="res://assets/House-tileset-Sheet.png" id="1_ca42v"]
 [ext_resource type="PackedScene" uid="uid://dqm7axlw42jb8" path="res://scenes/wizard_guy.tscn" id="1_yqjtg"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://lrsoospenl0g" path="res://assets/walls.png" id="5_1kice"]
 [ext_resource type="Script" uid="uid://us7svcwkoi3l" path="res://scripts/color_rect.gd" id="5_iywne"]
 [ext_resource type="Script" uid="uid://gmr7t7k1e2o" path="res://scripts/camera_2d.gd" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://b1dr6o4b7fwh8" path="res://scenes/enemy_1.tscn" id="5_rysoc"]
 [ext_resource type="PackedScene" uid="uid://217lsj850sgk" path="res://scenes/start.tscn" id="6_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://dcdadipb6tki4" path="res://scenes/story_building_door.tscn" id="7_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://bfvnnm15fe2e0" path="res://scenes/pvp_building_door.tscn" id="8_vtaks"]
@@ -470,6 +471,10 @@ pvp_story_path_exit = NodePath("../pvp_building_door_exit")
 left_world_path = NodePath("../StaticBody2D/CollisionShape2D")
 right_world_path = NodePath("../StaticBody2D2/CollisionShape2D")
 
+[node name="enemy_1" parent="." instance=ExtResource("5_rysoc")]
+position = Vector2(1985, -11055)
+scale = Vector2(8, 8)
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(454, 1146)
 zoom = Vector2(0.2, 0.2)
@@ -492,6 +497,8 @@ layer_0/tile_data = PackedInt32Array(21758587, 65540, 1, 21758588, 65540, 1, 217
 position = Vector2(4882, 1563)
 
 [node name="pvp_building_door" parent="." instance=ExtResource("8_vtaks")]
+position = Vector2(18543, 557.00006)
+scale = Vector2(2, 2.4)
 
 [node name="start_tracker" type="Node2D" parent="."]
 position = Vector2(2721, 5165)
@@ -500,6 +507,7 @@ position = Vector2(2721, 5165)
 position = Vector2(3131, -11315)
 
 [node name="pvp_building_door_exit" parent="." instance=ExtResource("14_5newe")]
+position = Vector2(20652, -11813)
 
 [node name="story_building_door_exit" parent="." instance=ExtResource("15_37s47")]
 position = Vector2(2949, -11394)
@@ -524,7 +532,7 @@ position = Vector2(48, 535)
 shape = SubResource("WorldBoundaryShape2D_u5sy4")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
-position = Vector2(25053, 1329)
+position = Vector2(25038, 1342)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
 position = Vector2(-85, 270)
